@@ -1,36 +1,163 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WebRTC Video Chat Application
 
-## Getting Started
+A full-stack video chat application built with React, Node.js, Express, Socket.IO, and WebRTC.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Create unique room codes for video calls
+- Join rooms using room codes
+- Real-time video and audio communication
+- Participant management
+- Camera and microphone controls
+- Responsive design with Tailwind CSS
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+\`\`\`
+/
+├── server/          # Node.js + Express + Socket.IO backend
+│   ├── server.js    # Main server file
+│   ├── package.json # Server dependencies
+│   └── README.md    # Server documentation
+├── client/          # React frontend (traditional React app)
+│   ├── src/         # React source files
+│   ├── public/      # Static files
+│   └── package.json # Client dependencies
+└── src/             # Next.js version (alternative frontend)
+    ├── pages/       # Next.js pages
+    └── components/  # Shared components
+\`\`\`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Quick Start
 
-## Learn More
+### 1. Install Dependencies
 
-To learn more about Next.js, take a look at the following resources:
+**Server:**
+\`\`\`bash
+cd server
+npm install
+\`\`\`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Client:**
+\`\`\`bash
+cd client
+npm install
+\`\`\`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Environment Setup
 
-## Deploy on Vercel
+**Server (.env):**
+\`\`\`
+PORT=5000
+CLIENT_URL=http://localhost:3000
+\`\`\`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Client (.env):**
+\`\`\`
+REACT_APP_API_URL=http://localhost:5000
+REACT_APP_SOCKET_URL=http://localhost:5000
+\`\`\`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Run the Application
+
+**Start the server (Terminal 1):**
+\`\`\`bash
+cd server
+npm start
+\`\`\`
+
+**Start the client (Terminal 2):**
+\`\`\`bash
+cd client
+npm start
+\`\`\`
+
+The application will be available at:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+
+## How to Use
+
+1. **Create a Room:**
+   - Enter your name
+   - Click "Create New Room"
+   - Share the generated room code with others
+
+2. **Join a Room:**
+   - Enter your name
+   - Enter the room code
+   - Click "Join Room"
+
+3. **Video Chat:**
+   - Allow camera/microphone access when prompted
+   - Use controls to toggle video/audio
+   - Click "Leave Room" to exit
+
+## Network Usage
+
+The application works on:
+- **Localhost:** Perfect for local development and testing
+- **Local Network:** Share your computer's IP address (e.g., http://192.168.1.100:3000) with others on the same network
+- **Production:** Deploy server to Heroku/Railway and client to Vercel/Netlify
+
+## WebRTC Configuration
+
+The app uses Google's STUN servers for NAT traversal:
+- stun:stun.l.google.com:19302
+- stun:stun1.l.google.com:19302
+
+For production use behind firewalls, you may need TURN servers.
+
+## Browser Support
+
+- Chrome/Chromium (recommended)
+- Firefox
+- Safari (iOS 11+)
+- Edge
+
+## Troubleshooting
+
+**Camera/Microphone Access:**
+- Ensure HTTPS in production
+- Check browser permissions
+- Try different browsers
+
+**Connection Issues:**
+- Check firewall settings
+- Verify server is running on correct port
+- Ensure client can reach server API
+
+**No Video/Audio:**
+- Check WebRTC peer connection logs in browser console
+- Verify STUN servers are accessible
+- Consider TURN servers for restrictive networks
+
+## Development
+
+**Server Development:**
+\`\`\`bash
+cd server
+npm run dev  # Uses nodemon for auto-restart
+\`\`\`
+
+**Client Development:**
+\`\`\`bash
+cd client
+npm start  # Hot reload enabled
+\`\`\`
+
+## Deployment
+
+**Server (Heroku):**
+1. Create Heroku app
+2. Set environment variables
+3. Deploy server/ directory
+
+**Client (Vercel):**
+1. Build client: `npm run build`
+2. Deploy build/ directory
+3. Set environment variables
+
+## License
+
+MIT License - feel free to use for personal and commercial projects.
